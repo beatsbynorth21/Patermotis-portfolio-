@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pater Mortis † Keeper of the Silent Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:      #08050c;
+    --void-2:    #100a17;
+    --bone:      #e9e3d6;
+    --bone-dim:  #9d97a6;
+    --amethyst:  #6a4a9c;
+    --amethyst-2:#8a6bc4;
+    --wine:      #6e1930;
+    --wine-glow: #a8324f;
+    --line:      rgba(233,227,214,0.12);
+    --serif-display: 'Cinzel', serif;
+    --serif-body: 'Cormorant Garamond', serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--void);
+    color: var(--bone);
+    font-family: var(--serif-body);
+    font-size: 19px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection{ background: var(--wine); color: var(--bone); }
+  a{ color: inherit; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 1px solid var(--amethyst-2);
+    outline-offset: 4px;
+  }
+
+  .grain{
+    position: fixed; inset:0; pointer-events:none; z-index: 3; opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .vignette{
+    position: fixed; inset:0; pointer-events:none; z-index:2;
+    background: radial-gradient(ellipse at 50% 30%, transparent 0%, transparent 40%, rgba(0,0,0,0.65) 100%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: fixed; top:0; left:0; right:0; z-index: 10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px 5vw;
+    background: linear-gradient(to bottom, rgba(8,5,12,0.9), transparent);
+  }
+  .wordmark{
+    font-family: var(--serif-display);
+    font-size: 15px; letter-spacing: 3px; font-weight: 600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .wordmark .cross{ color: var(--amethyst-2); font-size: 18px; }
+  nav ul{ list-style:none; display:flex; gap: 34px; margin:0; padding:0; }
+  nav a{
+    text-decoration:none; font-family: var(--mono); font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--bone-dim);
+    transition: color .25s ease;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 3px;
+  }
+  nav a:hover{ color: var(--bone); border-color: var(--amethyst-2); }
+  @media (max-width: 720px){ nav{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    position: relative; text-align:center; padding: 140px 6vw 80px;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 18%, rgba(106,74,156,0.20), transparent 70%),
+      linear-gradient(var(--void), var(--void-2));
+  }
+  .hero-rays{
+    position:absolute; top:0; left:50%; transform: translateX(-50%);
+    width: 140%; height: 60%; z-index:0; opacity:.5;
+    background: repeating-conic-gradient(from 250deg at 50% -20%,
+      rgba(138,107,196,0.10) 0deg 2deg, transparent 2deg 9deg);
+    mask-image: radial-gradient(ellipse 55% 60% at 50% 0%, black 0%, transparent 75%);
+  }
+
+  .seal-wrap{ position:relative; width: 230px; height:230px; margin-bottom: 40px; z-index:1; }
+  .seal-ring{ position:absolute; inset:0; animation: spin 48s linear infinite; }
+  @media (prefers-reduced-motion: reduce){ .seal-ring{ animation:none; } }
+  .seal-ring span{
+    position:absolute; top:50%; left:50%; transform-origin: 0 0;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px;
+    color: var(--bone-dim);
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  .seal-core{
+    position:absolute; inset: 62px; border-radius:50%;
+    border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 35% 30%, rgba(138,107,196,0.16), rgba(8,5,12,0.9) 70%);
+    box-shadow: 0 0 40px rgba(110,25,48,0.25), inset 0 0 24px rgba(0,0,0,0.6);
+  }
+  .seal-core::before, .seal-core::after{
+    content:''; position:absolute; border-radius:50%; border: 1px solid var(--line);
+  }
+  .seal-core::before{ inset: 10px; }
+  .seal-core::after{ inset: 20px; }
+  .seal-cross{ font-size: 40px; color: var(--wine-glow); text-shadow: 0 0 18px rgba(168,50,79,0.6); }
+
+  h1.title{
+    font-family: var(--serif-display); font-weight: 700;
+    font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: 6px;
+    margin: 0 0 10px; z-index:1;
+    color: var(--bone);
+    text-shadow: 0 0 30px rgba(138,107,196,0.25);
+  }
+  .subtitle{
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 3px;
+    font-size: 12px; color: var(--amethyst-2); z-index:1; margin-bottom: 26px;
+  }
+  .motto{
+    font-family: var(--serif-body); font-style: italic; font-size: 1.35rem;
+    color: var(--bone-dim); max-width: 520px; z-index:1; margin: 0 0 8px;
+  }
+  .motto-en{
+    font-family: var(--mono); font-size: 11px; letter-spacing:1px;
+    color: rgba(157,151,166,0.6); z-index:1; margin-bottom: 44px;
+  }
+
+  .cta{
+    z-index:1; display:inline-flex; align-items:center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform:uppercase;
+    text-decoration:none; color: var(--bone);
+    padding: 15px 34px; border: 1px solid var(--amethyst); border-radius: 2px;
+    background: rgba(106,74,156,0.08);
+    transition: background .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .cta:hover{ background: rgba(106,74,156,0.22); border-color: var(--amethyst-2); transform: translateY(-2px); }
+
+  .scroll-cue{
+    position:absolute; bottom: 34px; left:50%; transform:translateX(-50%);
+    font-family: var(--mono); font-size: 10px; letter-spacing:2px; color: var(--bone-dim);
+    display:flex; flex-direction:column; align-items:center; gap:8px; z-index:1;
+  }
+  .scroll-cue .stem{ width:1px; height: 34px; background: linear-gradient(var(--amethyst-2), transparent); }
+
+  /* ---------- SECTION shared ---------- */
+  section{ position: relative; padding: 110px 6vw; max-width: 1180px; margin: 0 auto; }
+  .eyebrow{
+    font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--amethyst-2); display:flex; align-items:center; gap: 14px; margin-bottom: 22px;
+  }
+  .eyebrow::after{ content:''; flex:1; height:1px; background: var(--line); }
+  h2{
+    font-family: var(--serif-display); font-weight:600; font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    letter-spacing: 2px; margin: 0 0 30px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items:start; }
+  @media (max-width: 800px){ .about-grid{ grid-template-columns: 1fr; } }
+  .about-figure{
+    aspect-ratio: 3/4; border: 1px solid var(--line); border-radius: 3px;
+    background:
+      radial-gradient(circle at 50% 32%, rgba(110,25,48,0.35), transparent 60%),
+      radial-gradient(circle at 50% 70%, rgba(106,74,156,0.20), transparent 65%),
+      linear-gradient(var(--void-2), var(--void));
+    display:flex; align-items:center; justify-content:center;
+    position: relative; overflow:hidden;
+  }
+  .about-figure .cross-mark{ font-size: 4.5rem; color: rgba(233,227,214,0.15); }
+  .about-figure::before{
+    content:''; position:absolute; inset:0;
+    background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(233,227,214,0.02) 22px 23px);
+  }
+  .about-text p{ font-size: 1.18rem; color: var(--bone-dim); margin: 0 0 20px; }
+  .about-text strong{ color: var(--bone); font-weight: 600; }
+  .stat-row{ display:flex; gap: 40px; margin-top: 36px; }
+  .stat b{
+    display:block; font-family: var(--serif-display); font-size: 1.6rem; color: var(--bone);
+  }
+  .stat span{ font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; color: var(--bone-dim); text-transform: uppercase; }
+
+  /* ---------- PILLARS ---------- */
+  .pillars{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 860px){ .pillars{ grid-template-columns: repeat(2,1fr); } }
+  .pillar{
+    background: var(--void); padding: 42px 26px; position:relative;
+    transition: background .3s ease;
+  }
+  .pillar:hover{ background: var(--void-2); }
+  .pillar .glyph{
+    width: 42px; height:42px; border:1px solid var(--amethyst); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom: 22px;
+    color: var(--amethyst-2); font-size: 18px;
+  }
+  .pillar h3{
+    font-family: var(--serif-display); font-size: 1rem; letter-spacing:1.5px;
+    margin: 0 0 12px; text-transform: uppercase;
+  }
+  .pillar p{ font-size: .98rem; color: var(--bone-dim); margin:0; }
+
+  /* ---------- COMMUNIQUES ---------- */
+  .communiques{ display:grid; gap: 24px; }
+  .missive{
+    border: 1px solid var(--line); border-radius: 3px; padding: 34px 38px;
+    background: linear-gradient(160deg, rgba(106,74,156,0.05), transparent 60%);
+    position: relative;
+  }
+  .missive::before{
+    content: '✝'; position:absolute; top: 26px; right: 30px; font-size: 20px;
+    color: rgba(168,50,79,0.4);
+  }
+  .missive .stamp{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--amethyst-2); margin-bottom: 14px; display:block;
+  }
+  .missive p{ font-size: 1.15rem; margin: 0; color: var(--bone); max-width: 640px; }
+  .missive p + p{ margin-top: 14px; }
+  .missive .meta{
+    margin-top: 22px; display:flex; gap: 22px; font-family: var(--mono); font-size: 10.5px;
+    color: var(--bone-dim); letter-spacing: 1px;
+  }
+
+  /* ---------- DOCTRINE ---------- */
+  .doctrine{
+    text-align:center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 100px 6vw;
+  }
+  .doctrine p{
+    font-family: var(--serif-display); font-weight: 500; letter-spacing: 1px;
+    font-size: clamp(1.3rem, 3vw, 2rem); max-width: 780px; margin: 0 auto; line-height: 1.7;
+    color: var(--bone);
+  }
+  .doctrine .rule{ width: 60px; height:1px; background: var(--amethyst-2); margin: 30px auto 0; }
+
+  /* ---------- JOIN ---------- */
+  .join{ text-align:center; }
+  .join p.lede{ color: var(--bone-dim); font-size: 1.2rem; max-width: 480px; margin: 0 auto 34px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top: 1px solid var(--line); padding: 46px 6vw; text-align:center;
+    font-family: var(--mono); font-size: 11px; color: var(--bone-dim); letter-spacing: 1px;
+  }
+  footer .cross{ color: var(--amethyst-2); margin-bottom: 10px; display:block; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<header>
+  <div class="wordmark"><span class="cross">†</span> PATER MORTIS</div>
+  <nav>
+    <ul>
+      <li><a href="#about">The Order</a></li>
+      <li><a href="#pillars">Pillars</a></li>
+      <li><a href="#communiques">Communiqués</a></li>
+      <li><a href="#join">Enter</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-rays"></div>
+
+  <div class="seal-wrap">
+    <div class="seal-ring" id="sealRing"></div>
+    <div class="seal-core"><span class="seal-cross">†</span></div>
+  </div>
+
+  <h1 class="title">PATER MORTIS</h1>
+  <div class="subtitle">Keeper of the Silent Order</div>
+  <p class="motto">Silentium est ultimum verbum.</p>
+  <p class="motto-en">— Silence is the final word.</p>
+
+  <a class="cta" href="https://x.com/Patermotis" target="_blank" rel="noopener">Enter the Order</a>
+
+  <div class="scroll-cue"><div class="stem"></div>DESCEND</div>
+</section>
+
+<section id="about">
+  <div class="eyebrow">The Order</div>
+  <div class="about-grid">
+    <div class="about-figure"><span class="cross-mark">†</span></div>
+    <div class="about-text">
+      <h2>Frontend developer.<br>Keeper of the Silent Order.</h2>
+      <p>In a timeline built on <strong>noise, hype, and empty promises</strong>, Pater Mortis works from the opposite instinct: say less, verify more, and only surface what holds value.</p>
+      <p>By trade, a builder — writing the code that projects are made of. By discipline, an <strong>alpha hunter</strong> — unearthing hidden opportunities, onchain signals, and forgotten treasures before the timeline notices them.</p>
+      <p>No paid shills. No noise. Only value, delivered in silence.</p>
+      <div class="stat-row">
+        <div class="stat"><b>64</b><span>Followers of the Order</span></div>
+        <div class="stat"><b>Nov 2025</b><span>Gates Opened</span></div>
+        <div class="stat"><b>Vatican City</b><span>Seat of the Order</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="eyebrow">Four Pillars</div>
+  <h2>What the Order stands upon</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="glyph">◈</div>
+      <h3>Web3 Explorer</h3>
+      <p>Mapping the chains and communities others haven't found yet.</p>
+    </div>
+    <div class="pillar">
+      <div class="glyph">◉</div>
+      <h3>Hidden Alpha</h3>
+      <p>Signal pulled quietly from where the crowd isn't looking.</p>
+    </div>
+    <div class="pillar">
+      <div class="glyph">◆</div>
+      <h3>Onchain Research</h3>
+      <p>Verifying claims against the ledger, not the narrative.</p>
+    </div>
+    <div class="pillar">
+      <div class="glyph">✦</div>
+      <h3>Builder Mindset</h3>
+      <p>Shipping code alongside the calls — proof over promises.</p>
+    </div>
+  </div>
+</section>
+
+<section id="communiques">
+  <div class="eyebrow">Communiqués</div>
+  <h2>From the Order</h2>
+  <div class="communiques">
+    <div class="missive">
+      <span class="stamp">Pinned · 29 June</span>
+      <p>† The gates of the Ordo Silentii are now open.</p>
+      <p>In a timeline filled with noise, hype, and empty promises, we seek only what holds value. Hidden alpha. Worthy opportunities. Forgotten treasures.</p>
+      <p>Follow the Order. Silentium est ultimum verbum.</p>
+      <div class="meta"><span>56 views</span><span>1 repost</span><span>1 amen</span></div>
+    </div>
+    <div class="missive">
+      <span class="stamp">29 June</span>
+      <p>GM, Faithful. †</p>
+      <p>The bells have tolled. A new day begins. New opportunities await.</p>
+      <p>Walk in silence. Move with purpose.</p>
+      <div class="meta"><span>Ordo Silentii</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="doctrine">
+  <p>No noise. No paid shills. Only value.</p>
+  <div class="rule"></div>
+</div>
+
+<section id="join" class="join">
+  <div class="eyebrow" style="justify-content:center;">Enter</div>
+  <h2>Walk in silence. Move with purpose.</h2>
+  <p class="lede">The Order does not recruit. It is found by those already looking in the right places.</p>
+  <a class="cta" href="https://x.com/Patermotis" target="_blank" rel="noopener">Follow @Patermotis</a>
+</section>
+
+<footer>
+  <span class="cross">†</span>
+  PATER MORTIS — VATICAN CITY — EST. NOVEMBER 2025
+</footer>
+
+<script>
+  // Build the rotating sigil ring of runic text
+  const ring = document.getElementById('sealRing');
+  const text = "SILENTIUM · EST · ULTIMUM · VERBUM · ";
+  const radius = 108;
+  const chars = text.split('');
+  chars.forEach((ch, i) => {
+    const el = document.createElement('span');
+    el.textContent = ch;
+    const angle = (360 / chars.length) * i;
+    el.style.transform = `rotate(${angle}deg) translate(${radius}px) rotate(90deg)`;
+    ring.appendChild(el);
+  });
+</script>
+
+</body>
+</html>
